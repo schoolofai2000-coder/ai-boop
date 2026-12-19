@@ -1,0 +1,29 @@
+body { width: 352px; background: var(--bg); }
+.pop { padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+.grow { flex: 1; min-width: 0; }
+h1 { font-size: 16px; letter-spacing: -.01em; }
+.iconbtn { border: 0; padding: 0; background: var(--fill); width: 30px; height: 30px; border-radius: 50%; color: var(--fg2); display: grid; place-items: center; transition: background .2s; }
+.iconbtn + .iconbtn { margin-left: -4px; }
+.iconbtn:hover { background: var(--fill2); color: var(--fg); }
+.iconbtn.spin svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { padding: 9px 12px; background: var(--fill); border-radius: 12px; }
+.tile .cap { white-space: nowrap; font-size: 11px; }
+.tile .num { font-size: 22px; }
+.actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.sec { font-size: 13px; font-weight: 600; letter-spacing: 0; margin-bottom: 2px; }
+.latest { list-style: none; margin: 0; padding: 0; }
+.latest li + li { border-top: .5px solid var(--line); }
+.latest a { display: flex; gap: 10px; padding: 7px 0; align-items: flex-start; color: inherit; font-size: 13px; line-height: 1.4; }
+.latest a:hover { text-decoration: none; } .latest a:hover .t { color: var(--accent); }
+.latest .cat-ic { margin-top: 1px; }
+.latest .t { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.latest a > span { min-width: 0; }
+.latest .m { display: block; font-size: 11.5px; color: var(--fg2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toggles { border-radius: 12px; background: var(--fill); padding: 0 12px; }
+.switch { padding: 8px 0; font-size: 13px; line-height: 1.35; }
+.switch .lbl small { font-size: 11.5px; }
+.outage { position: relative; background: color-mix(in srgb, var(--red) 10%, transparent); color: var(--red); border-radius: 12px; padding: 9px 12px 9px 28px; font-size: 12.5px; font-weight: 500; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outage::before { content: ""; position: absolute; left: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.foot { margin: 0; text-align: center; }

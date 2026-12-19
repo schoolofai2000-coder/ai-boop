@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "name": "AI Boop – Live AI News Widget",
+  "short_name": "AI Boop",
+  "version": "2.2.0",
+  "description": "Meet Boop: a tiny companion that shows what's happening in AI, made for you. Catch up on the day in 30 seconds.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://openai.com/*",
+    "https://blog.google/*",
+    "https://deepmind.google/*",
+    "https://huggingface.co/*",
+    "https://blogs.nvidia.com/*",
+    "https://hn.algolia.com/*",
+    "https://api.github.com/*",
+    "https://status.openai.com/*",
+    "https://status.claude.com/*",
+    "https://status.perplexity.com/*",
+    "https://www.githubstatus.com/*",
+    "https://news.google.com/*",
+    "https://techcrunch.com/*",
+    "https://www.theverge.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://rss.arxiv.org/*",
+    "https://vllm.ai/*",
+    "https://github.com/*",
+    "https://www.langchain.com/*",
+    "https://pytorch.org/*",
+    "https://simonwillison.net/*",
+    "https://magazine.sebastianraschka.com/*",
+    "https://www.producthunt.com/*",
+    "https://tldr.tech/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/content/widget.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "AI Boop",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-card": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Minimize or expand the AI Boop card"
+    }
+  }
+}

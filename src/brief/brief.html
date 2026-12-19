@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Boop · Daily Brief</title>
+  <link rel="stylesheet" href="../shared/page.css">
+  <link rel="stylesheet" href="brief.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brandrow">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <div class="small muted">AI Boop · Daily Brief</div>
+          <h1 id="date">Today in AI</h1>
+        </div>
+      </div>
+      <div class="seg" role="tablist" aria-label="Which day">
+        <button role="tab" data-day="24h" aria-selected="true">Last 24 hours</button>
+        <button role="tab" data-day="0" aria-selected="false">Today</button>
+        <button role="tab" data-day="1" aria-selected="false">Yesterday</button>
+      </div>
+    </header>
+
+    <section class="tiles" id="tiles" aria-label="The day in numbers"></section>
+
+    <section class="card summary" aria-labelledby="sum-h">
+      <div class="sumhead">
+        <h2 id="sum-h">AI summary</h2>
+        <select id="engine" aria-label="Which AI writes the summary">
+          <option value="auto">Automatic</option>
+          <option value="ondevice">Chrome on-device</option>
+          <option value="claude">Claude Haiku 5.5</option>
+          <option value="gemini">Gemini 3.8 Flash</option>
+          <option value="gemini-lite">Gemini 3.5 Flash-Lite</option>
+          <option value="off">No AI</option>
+        </select>
+        <button class="btn primary" id="summarize">Summarize</button>
+      </div>
+      <div id="sum-status" class="small muted" role="status">One click turns all of these updates into a short brief.</div>
+      <div id="sum-out" class="sumout" hidden></div>
+      <div id="sum-proof" hidden></div>
+      <div id="sum-feedback" class="small muted fb" hidden>
+        Was this summary useful?
+        <button class="btn sm" data-vote="up" aria-label="Yes, useful">👍</button>
+        <button class="btn sm" data-vote="down" aria-label="Not useful">👎</button>
+        <button class="btn sm" id="copy">Copy brief</button>
+      </div>
+    </section>
+
+    <div id="sections"></div>
+  </main>
+  <script type="module" src="brief.js"></script>
+</body>
+</html>

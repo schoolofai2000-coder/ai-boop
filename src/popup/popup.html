@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Boop</title>
+  <link rel="stylesheet" href="../shared/page.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="pop">
+    <header class="brandrow">
+      <span class="logo" aria-hidden="true"></span>
+      <div class="grow">
+        <h1>AI Boop</h1>
+        <div class="small muted" id="status">Loading…</div>
+      </div>
+      <button class="iconbtn" id="options" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9 M17 8h3 M4 16h3 M11 16h9 M15 5.8v4.4 M9 13.8v4.4"/></svg></button>
+      <button class="iconbtn" id="refresh" title="Refresh now" aria-label="Refresh now"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95L19 9.1 M19 4.6v4.5h-4.5"/></svg></button>
+    </header>
+
+    <div id="outage" class="outage" hidden></div>
+
+    <section class="tiles" aria-label="Today at a glance">
+      <div class="tile"><div class="num" id="t-today">–</div><div class="cap">updates, 24h</div></div>
+      <div class="tile"><div class="num" id="t-new">–</div><div class="cap">new for you</div></div>
+      <div class="tile"><div class="num" id="t-launch">–</div><div class="cap">launches, 24h</div></div>
+    </section>
+
+    <div class="actions">
+      <button class="btn primary" id="catchup">Catch me up</button>
+      <button class="btn" id="brief">Daily brief</button>
+    </div>
+
+    <section>
+      <h2 class="sec">For you</h2>
+      <ol id="latest" class="latest"></ol>
+    </section>
+
+    <section class="toggles">
+      <label class="switch"><span class="lbl">Show card on websites<small>The floating AI Boop card</small></span><input type="checkbox" id="enabled"></label>
+      <label class="switch"><span class="lbl"><span>Show on <b id="host">this site</b></span><small>Hide it on sites like Meet or Netflix</small></span><input type="checkbox" id="siteOn"></label>
+    </section>
+
+    <p class="small muted foot"><span id="health"></span> · <a href="#" id="feedback">Send feedback</a></p>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

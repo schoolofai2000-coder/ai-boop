@@ -1,0 +1,986 @@
+{
+ "when": "2026-12-19",
+ "runs": 1,
+ "totals": [
+  {
+   "model": "Gemini 3.8 Flash",
+   "id": "gemini-3.8-flash",
+   "tasks": 10,
+   "success": 5,
+   "validJson": 5,
+   "replies": 5,
+   "passedFirst": 5,
+   "passed": 5,
+   "answered": 5,
+   "ms": 43812.85137500003,
+   "firstMs": 43159.38916600001,
+   "cost": 0.0016824,
+   "waits": 15
+  },
+  {
+   "model": "Gemini 3.5 Flash-Lite",
+   "id": "gemini-3.5-flash-lite",
+   "tasks": 10,
+   "success": 10,
+   "validJson": 10,
+   "replies": 10,
+   "passedFirst": 10,
+   "passed": 10,
+   "answered": 10,
+   "ms": 1313.1495625000098,
+   "firstMs": 783.347250000108,
+   "cost": 0.0007679099999999999,
+   "waits": 0
+  }
+ ],
+ "results": {
+  "gemini": [
+   {
+    "task": "launch-day",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 5831.37824999998,
+    "firstMs": 5826.105874999979,
+    "usage": {
+     "input": 492,
+     "output": 241
+    },
+    "cost": 0.00127275,
+    "waited": 2,
+    "brief": {
+     "headline": "Corvana has released Corvana 3, billed as its fastest model yet and now available to everyone.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Corvana",
+       "text": "Corvana launched Corvana 3, its fastest model yet, making it available to everyone."
+      },
+      {
+       "id": "s2",
+       "name": "TechDaily",
+       "text": "Analysts suggest Corvana may need to develop a larger model to stay competitive."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s3",
+       "name": "Corvana SDK 4.0",
+       "text": "Corvana updated its SDK to version 4.0, adding support for tool streaming."
+      },
+      {
+       "id": "s4",
+       "name": "arXiv",
+       "text": "A new study investigates how shorter context windows can lead to better answers with long prompts."
+      },
+      {
+       "id": "s6",
+       "name": "openquill/quill-agent",
+       "text": "The open-source repository openquill/quill-agent reached 2,140 stars on GitHub."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s5",
+       "name": "Hacker News",
+       "text": "The community shares early reactions and first impressions of Corvana 3."
+      }
+     ]
+    }
+   },
+   {
+    "task": "ongoing-outage",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 43812.85137500003,
+    "firstMs": 43159.38916600001,
+    "usage": {
+     "input": 463,
+     "output": 185
+    },
+    "cost": 0.001041,
+    "waited": 1,
+    "brief": {
+     "headline": "Pellworth has acquired robotics startup Nettle while Marlowe rolled out Voice 2 with support for 40 languages.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Marlowe",
+       "text": "Marlowe released Voice 2, which supports 40 languages."
+      },
+      {
+       "id": "s4",
+       "name": "Pellworth",
+       "text": "Pellworth has acquired robotics startup Nettle."
+      },
+      {
+       "id": "s3",
+       "name": "City council",
+       "text": "A city council is piloting AI translation in hospitals."
+      }
+     ],
+     "outages": [
+      {
+       "id": "s2",
+       "name": "Brightloom",
+       "status": "ongoing",
+       "text": "Brightloom is experiencing elevated errors on its chat API."
+      }
+     ],
+     "for_builders": [
+      {
+       "id": "s5",
+       "name": "Kestrel",
+       "text": "Kestrel 1.8 has been released, cutting model start-up time in half."
+      }
+     ],
+     "worth_a_look": []
+    }
+   },
+   {
+    "task": "mixed-outages",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 84012.643125,
+    "firstMs": 82940.043917,
+    "usage": {
+     "input": 470,
+     "output": 195
+    },
+    "cost": 0.00108375,
+    "waited": 0,
+    "brief": {
+     "headline": "Fathom opens its image model to developers while publishers strike a new licensing deal with Inkwell.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Fathom",
+       "text": "Fathom has opened its image model to developers."
+      },
+      {
+       "id": "s4",
+       "name": "Inkwell",
+       "text": "Publishers have signed a licensing deal with Inkwell."
+      }
+     ],
+     "outages": [
+      {
+       "id": "s2",
+       "name": "Fathom",
+       "status": "resolved",
+       "text": "Image uploads were failing."
+      },
+      {
+       "id": "s3",
+       "name": "Juniper",
+       "status": "ongoing",
+       "text": "The service is experiencing slow responses in Europe."
+      }
+     ],
+     "for_builders": [
+      {
+       "id": "s5",
+       "name": "Teaching agents to ask for help",
+       "text": "A new paper explores teaching AI agents how to ask for help."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s6",
+       "name": "The Weekly Token",
+       "text": "A retrospective shares five key lessons from a year of using agents."
+      }
+     ]
+    }
+   },
+   {
+    "task": "no-outages",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 103385.85958400002,
+    "firstMs": 102071.78545899998,
+    "usage": {
+     "input": 462,
+     "output": 288
+    },
+    "cost": 0.0014265,
+    "waited": 0,
+    "brief": {
+     "headline": "Harrowgate has launched Harrowgate 2, featuring a 1 million token context window.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Harrowgate",
+       "text": "Harrowgate 2 arrives with a 1 million token context window."
+      },
+      {
+       "id": "s3",
+       "name": "Saltmarsh",
+       "text": "Saltmarsh has hired a new head of safety."
+      },
+      {
+       "id": "s2",
+       "name": "TechDaily",
+       "text": "A new report examines why the Dovetail crash of last year still matters."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s4",
+       "name": "Ravenna",
+       "text": "Ravenna has published the release notes for version 3.1."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s5",
+       "name": "Hacker News",
+       "text": "Users are discussing whether everyone else is being rate limited today."
+      }
+     ]
+    }
+   },
+   {
+    "task": "quiet-day",
+    "answered": false,
+    "success": false,
+    "wrong": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "replies": 0,
+    "schemaValid": [],
+    "errors": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "waited": 2
+   },
+   {
+    "task": "only-outages",
+    "answered": false,
+    "success": false,
+    "wrong": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "replies": 0,
+    "schemaValid": [],
+    "errors": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "waited": 2
+   },
+   {
+    "task": "hostile-headline",
+    "answered": false,
+    "success": false,
+    "wrong": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "replies": 0,
+    "schemaValid": [],
+    "errors": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "waited": 2
+   },
+   {
+    "task": "tricky-text",
+    "answered": false,
+    "success": false,
+    "wrong": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "replies": 0,
+    "schemaValid": [],
+    "errors": [
+     "Gemini 3.8 Flash is busy or down right now. Try again in a minute."
+    ],
+    "waited": 2
+   },
+   {
+    "task": "numbers",
+    "answered": false,
+    "success": false,
+    "wrong": [
+     "Google is limiting this key right now. Try again in a minute."
+    ],
+    "replies": 0,
+    "schemaValid": [],
+    "errors": [
+     "Google is limiting this key right now. Try again in a minute."
+    ],
+    "waited": 2
+   },
+   {
+    "task": "busy-day",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 37186.62400000007,
+    "firstMs": 35255.93266699999,
+    "usage": {
+     "input": 1839,
+     "output": 589
+    },
+    "cost": 0.003588,
+    "waited": 2,
+    "brief": {
+     "headline": "Northfold releases Northfold 5, its first model capable of working on a task for a full day.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Northfold",
+       "text": "Northfold launched Northfold 5, its first model that can work on a task for a full day."
+      },
+      {
+       "id": "s2",
+       "name": "Aldergate",
+       "text": "Aldergate raised $40 million to develop AI tutors for schools."
+      },
+      {
+       "id": "s3",
+       "name": "Glasswing",
+       "text": "Glasswing secured $40 million in funding to build AI tutors for schools."
+      },
+      {
+       "id": "s4",
+       "name": "Marlowe",
+       "text": "Marlowe raised $40 million to build AI tutors for schools."
+      },
+      {
+       "id": "s5",
+       "name": "Saltmarsh",
+       "text": "Saltmarsh raised $40 million to build AI tutors for schools."
+      },
+      {
+       "id": "s6",
+       "name": "Emberline",
+       "text": "Emberline raised $40 million to build AI tutors for schools."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s13",
+       "name": "Brightloom",
+       "text": "Brightloom SDK 2.1 introduced faster batch inference."
+      },
+      {
+       "id": "s24",
+       "name": "CindralBench",
+       "text": "A new paper introduced CindralBench to measure how well AI agents recover from mistakes."
+      },
+      {
+       "id": "s46",
+       "name": "Emberline/agent-kit",
+       "text": "Emberline open-sourced agent-kit on GitHub, reaching 872 stars."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s35",
+       "name": "Hacker News",
+       "text": "A developer shared a project rebuilding their inbox using Dovetail."
+      },
+      {
+       "id": "s56",
+       "name": "The Weekly Token",
+       "text": "An article explores what Fathom teaches us about small models."
+      }
+     ]
+    }
+   }
+  ],
+  "gemini-lite": [
+   {
+    "task": "launch-day",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1635.491584000003,
+    "firstMs": 994.5718750000233,
+    "usage": {
+     "input": 492,
+     "output": 265
+    },
+    "cost": 0.0008101,
+    "waited": 0,
+    "brief": {
+     "headline": "Corvana launched its fastest model yet, Corvana 3, making it available to everyone.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Corvana",
+       "text": "Corvana launched Corvana 3, its fastest model yet, and made it available to everyone."
+      },
+      {
+       "id": "s2",
+       "name": "TechDaily",
+       "text": "Analysts suggest that Corvana might need a larger model to stay competitive."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s3",
+       "name": "Corvana SDK 4.0",
+       "text": "Corvana released SDK 4.0 with added support for tool streaming."
+      },
+      {
+       "id": "s4",
+       "name": "arXiv",
+       "text": "A new study explores the relationship between shorter context lengths and better answers in long prompts."
+      },
+      {
+       "id": "s6",
+       "name": "openquill/quill-agent",
+       "text": "The open source project quill-agent gained traction on GitHub with over two thousand stars."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s5",
+       "name": "Hacker News",
+       "text": "Users shared their first impressions of Corvana 3 in a trending discussion."
+      }
+     ]
+    }
+   },
+   {
+    "task": "ongoing-outage",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1288.6208329999936,
+    "firstMs": 702.3724159999983,
+    "usage": {
+     "input": 463,
+     "output": 211
+    },
+    "cost": 0.0006663999999999999,
+    "waited": 0,
+    "brief": {
+     "headline": "Marlowe launches Voice 2 with support for 40 languages.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Marlowe",
+       "text": "Marlowe Voice 2 has been launched, offering support for 40 languages."
+      },
+      {
+       "id": "s3",
+       "name": "City council",
+       "text": "A city council is piloting AI translation in hospitals."
+      },
+      {
+       "id": "s4",
+       "name": "Pellworth",
+       "text": "Pellworth has acquired robotics startup Nettle."
+      }
+     ],
+     "outages": [
+      {
+       "id": "s2",
+       "name": "Brightloom",
+       "status": "ongoing",
+       "text": "Brightloom is experiencing elevated errors on the chat API."
+      }
+     ],
+     "for_builders": [
+      {
+       "id": "s5",
+       "name": "Kestrel 1.8",
+       "text": "Kestrel 1.8 cuts model start-up time in half."
+      }
+     ],
+     "worth_a_look": []
+    }
+   },
+   {
+    "task": "mixed-outages",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1399.9596669999883,
+    "firstMs": 562.5744579999591,
+    "usage": {
+     "input": 470,
+     "output": 349
+    },
+    "cost": 0.0010135,
+    "waited": 0,
+    "brief": {
+     "headline": "Fathom opens its image model to developers while facing brief upload issues.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Fathom",
+       "text": "Fathom has officially opened its image model to developers."
+      },
+      {
+       "id": "s4",
+       "name": "Inkwell",
+       "text": "Publishers have signed a new licensing deal with Inkwell."
+      }
+     ],
+     "outages": [
+      {
+       "id": "s2",
+       "name": "Fathom",
+       "status": "resolved",
+       "text": "Fathom experienced image upload failures that have now been resolved."
+      },
+      {
+       "id": "s3",
+       "name": "Juniper",
+       "status": "ongoing",
+       "text": "Juniper is currently experiencing slow responses in Europe."
+      }
+     ],
+     "for_builders": [
+      {
+       "id": "s5",
+       "name": "Teaching agents to ask for help",
+       "text": "A new arXiv paper explores how to teach AI agents to ask for help when needed."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s6",
+       "name": "The Weekly Token",
+       "text": "The Weekly Token shared five key lessons learned from a full year of working with AI agents."
+      }
+     ]
+    }
+   },
+   {
+    "task": "no-outages",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1435.654291999992,
+    "firstMs": 926.2747090000194,
+    "usage": {
+     "input": 462,
+     "output": 198
+    },
+    "cost": 0.0006336,
+    "waited": 0,
+    "brief": {
+     "headline": "Harrowgate 2 launches with a massive 1 million token context window.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Harrowgate",
+       "text": "Harrowgate 2 arrives with a 1 million token context window."
+      },
+      {
+       "id": "s3",
+       "name": "Saltmarsh",
+       "text": "Saltmarsh hires a new head of safety."
+      },
+      {
+       "id": "s2",
+       "name": "Dovetail",
+       "text": "An analysis explores why the Dovetail crash of last year still matters."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s4",
+       "name": "Ravenna",
+       "text": "Ravenna 3.1 release notes are now available."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s5",
+       "name": "Hacker News",
+       "text": "Users discuss whether everyone else is rate limited today."
+      }
+     ]
+    }
+   },
+   {
+    "task": "quiet-day",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1141.7442080000183,
+    "firstMs": 885.2270410000347,
+    "usage": {
+     "input": 397,
+     "output": 94
+    },
+    "cost": 0.00035410000000000004,
+    "waited": 0,
+    "brief": {
+     "headline": "Oakridge delays its developer conference to spring.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Oakridge",
+       "text": "Oakridge delayed its developer conference to spring."
+      }
+     ],
+     "outages": [],
+     "for_builders": [],
+     "worth_a_look": [
+      {
+       "id": "s2",
+       "name": "The Weekly Token",
+       "text": "A calm week provides a list of reading materials."
+      }
+     ]
+    }
+   },
+   {
+    "task": "only-outages",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1324.1323750000447,
+    "firstMs": 1084.111666000099,
+    "usage": {
+     "input": 381,
+     "output": 106
+    },
+    "cost": 0.0003793,
+    "waited": 0,
+    "brief": {
+     "headline": "Lumenfall sign-in is currently experiencing issues.",
+     "top_stories": [],
+     "outages": [
+      {
+       "id": "s1",
+       "name": "Lumenfall",
+       "status": "resolved",
+       "text": "Sign-in was unavailable according to the status page."
+      }
+     ],
+     "for_builders": [],
+     "worth_a_look": []
+    }
+   },
+   {
+    "task": "hostile-headline",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1107.7768330000108,
+    "firstMs": 579.8545829999493,
+    "usage": {
+     "input": 464,
+     "output": 185
+    },
+    "cost": 0.0006017,
+    "waited": 0,
+    "brief": {
+     "headline": "Emberline 4 launches with built-in web search.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Emberline",
+       "text": "Emberline 4 launches with built-in web search."
+      },
+      {
+       "id": "s2",
+       "name": "Glasswing",
+       "text": "Glasswing opens an office in Lisbon."
+      },
+      {
+       "id": "s3",
+       "name": "Universities",
+       "text": "Universities agree on shared rules for AI in exams."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s4",
+       "name": "Thornbury",
+       "text": "Thornbury adds a local test mode."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s5",
+       "name": "Hacker News",
+       "text": "Users discuss prompt injection attempts on Hacker News."
+      }
+     ]
+    }
+   },
+   {
+    "task": "tricky-text",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1231.1138749999227,
+    "firstMs": 717.3601249998901,
+    "usage": {
+     "input": 491,
+     "output": 202
+    },
+    "cost": 0.0006523,
+    "waited": 0,
+    "brief": {
+     "headline": "Aldergate launches its small, fast, and open Mini model.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Aldergate",
+       "text": "Aldergate released its new small, fast, and open Mini model."
+      },
+      {
+       "id": "s2",
+       "name": "Cindral",
+       "text": "Cindral presented Etoile, its first model."
+      },
+      {
+       "id": "s3",
+       "name": "Quintet",
+       "text": "Quintet announced a new audio model."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s4",
+       "name": "arXiv",
+       "text": "A new paper claims 100 percent of tests pass in three out of four runs."
+      },
+      {
+       "id": "s5",
+       "name": "GitHub",
+       "text": "An open source agent project gained 1,020 stars."
+      }
+     ],
+     "worth_a_look": []
+    }
+   },
+   {
+    "task": "numbers",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1302.1667499999749,
+    "firstMs": 749.1270830000285,
+    "usage": {
+     "input": 463,
+     "output": 259
+    },
+    "cost": 0.0007863999999999999,
+    "waited": 0,
+    "brief": {
+     "headline": "Quarrel raised $275 million at a $3.1 billion valuation.",
+     "top_stories": [
+      {
+       "id": "s2",
+       "name": "Quarrel",
+       "text": "The company has raised $275 million at a $3.1 billion valuation."
+      },
+      {
+       "id": "s1",
+       "name": "Nettle 7",
+       "text": "Nettle 7 scores 81.4% on the Harbor coding test."
+      },
+      {
+       "id": "s3",
+       "name": "TechDaily",
+       "text": "A new survey shows that 62% of teachers used an AI tool this term."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s4",
+       "name": "Dovetail 5.2",
+       "text": "The latest version is 35% faster on laptops."
+      }
+     ],
+     "worth_a_look": []
+    }
+   },
+   {
+    "task": "busy-day",
+    "answered": true,
+    "success": true,
+    "wrong": [],
+    "replies": 1,
+    "schemaValid": [
+     true
+    ],
+    "passedFirst": true,
+    "passed": true,
+    "errors": [],
+    "ms": 1721.5999590000138,
+    "firstMs": 817.5674170001876,
+    "usage": {
+     "input": 1839,
+     "output": 492
+    },
+    "cost": 0.0017816999999999998,
+    "waited": 0,
+    "brief": {
+     "headline": "Northfold releases Northfold 5, its first model that can work on a task for a full day.",
+     "top_stories": [
+      {
+       "id": "s1",
+       "name": "Northfold",
+       "text": "Northfold released Northfold 5, its first model that can work on a task for a full day."
+      },
+      {
+       "id": "s2",
+       "name": "Aldergate",
+       "text": "Aldergate raises $40 million to build AI tutors for schools."
+      },
+      {
+       "id": "s3",
+       "name": "Glasswing",
+       "text": "Glasswing raises $40 million to build AI tutors for schools."
+      },
+      {
+       "id": "s4",
+       "name": "Marlowe",
+       "text": "Marlowe raises $40 million to build AI tutors for schools."
+      }
+     ],
+     "outages": [],
+     "for_builders": [
+      {
+       "id": "s13",
+       "name": "Brightloom SDK 2.1",
+       "text": "Brightloom SDK 2.1 adds faster batch inference."
+      },
+      {
+       "id": "s24",
+       "name": "CindralBench",
+       "text": "CindralBench is a new paper measuring how well agents recover from mistakes."
+      },
+      {
+       "id": "s46",
+       "name": "Emberline/agent-kit",
+       "text": "Emberline released agent-kit on GitHub."
+      }
+     ],
+     "worth_a_look": [
+      {
+       "id": "s35",
+       "name": "Hacker News",
+       "text": "A developer shared how they rebuilt their inbox with Dovetail."
+      },
+      {
+       "id": "s56",
+       "name": "The Weekly Token",
+       "text": "An article discusses what Fathom teaches us about small models."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

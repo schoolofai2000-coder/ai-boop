@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Boop · Settings</title>
+  <link rel="stylesheet" href="../shared/page.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="brandrow top">
+      <span class="logo" aria-hidden="true"></span>
+      <div><h1>AI Boop settings</h1><div class="small muted">Everything here is saved instantly, on this device only.</div></div>
+    </header>
+
+    <section id="welcome" class="card welcome" hidden>
+      <h2>Say hello to Boop</h2>
+      <ol>
+        <li>Pick what you care about below. Boop puts that news first.</li>
+        <li>Open any website: the card appears in the bottom-right corner. Drag it anywhere, or press <kbd>–</kbd> to shrink it to just Boop.</li>
+        <li>Click <b>Catch me up</b> for the five biggest stories in about 30 seconds.</li>
+        <li>Pin AI Boop to your toolbar (puzzle icon, then the pin). Boop's face shows the mood: sleepy when it's quiet, curious when there's news, excited for a launch. A red mark means an AI service has problems.</li>
+      </ol>
+      <p class="small muted">Tip: hide the card on specific sites (e.g. video calls) from its ⋯ menu.</p>
+    </section>
+
+    <section class="card" id="interests" aria-labelledby="h-int">
+      <h2 id="h-int">Your interests</h2>
+      <p class="small muted">“For you”, the toolbar count and Boop's mood follow these. Pick none to see a mix of everything.</p>
+      <h3>Companies</h3><div class="wrapchips" id="companies"></div>
+      <h3>Topics</h3><div class="wrapchips" id="topics"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-card">
+      <h2 id="h-card">Floating card</h2>
+      <label class="switch"><span class="lbl">Show the card on websites<small>Turn off to keep only the toolbar badge and notifications</small></span><input type="checkbox" data-setting="enabled"></label>
+      <label class="switch"><span class="lbl">Start minimized<small>Show the small bubble until you click it</small></span><input type="checkbox" data-setting="startMinimized"></label>
+      <label class="switch"><span class="lbl">“Boop” sound for new updates<small>A soft blip, only in the tab you're looking at</small></span><input type="checkbox" data-setting="sound"></label>
+      <label class="switch"><span class="lbl">Show unconfirmed reports<small>Off by default: rumors, leaks, “sources say”, and question headlines. Official posts and papers are never hidden.</small></span><input type="checkbox" data-setting="showUnconfirmed"></label>
+      <label class="switch"><span class="lbl">Notifications for big moments<small>Off until you turn it on. Official launches from Anthropic, OpenAI &amp; Google, and ChatGPT / Claude outages</small></span><input type="checkbox" data-setting="notifications"></label>
+      <p class="small muted">Keyboard shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> · <a href="#" id="shortcuts">change it</a></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-cats">
+      <h2 id="h-cats">What to show</h2>
+      <div id="cats"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-src">
+      <div class="row"><h2 id="h-src">Sources</h2><span id="health" class="pill"></span><button class="btn sm" id="refresh">Check now</button></div>
+      <p class="small muted">AI Boop checks each source on its own schedule (outages every 2 min, breaking news every 3, everything else every 5), only downloads what changed, and backs off automatically if a site is having trouble.</p>
+      <table class="sources">
+        <thead><tr><th scope="col">On</th><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col" class="num">Items</th></tr></thead>
+        <tbody id="sources"></tbody>
+      </table>
+    </section>
+
+    <section class="card" aria-labelledby="h-hidden">
+      <h2 id="h-hidden">Hidden on these sites</h2>
+      <ul id="hidden" class="chips"></ul>
+      <form id="addSite" class="inline"><input id="siteInput" placeholder="e.g. meet.google.com" aria-label="Website to hide the card on"><button class="btn sm">Add</button></form>
+    </section>
+
+    <section class="card" id="ai" aria-labelledby="h-ai">
+      <h2 id="h-ai">AI summary</h2>
+      <p class="small muted" id="ondevice">Checking Chrome's on-device AI…</p>
+      <fieldset class="radios">
+        <legend class="sr">Summary engine</legend>
+        <label><input type="radio" name="aiProvider" value="auto"> <b>Automatic</b> <span class="muted">— on-device first, then Claude or Gemini if you added a key</span></label>
+        <label><input type="radio" name="aiProvider" value="ondevice"> <b>On-device only</b> <span class="muted">— free and private, nothing leaves your computer</span></label>
+        <label><input type="radio" name="aiProvider" value="claude"> <b>Claude Haiku 5.5</b> <span class="muted">— uses your Claude key</span></label>
+        <label><input type="radio" name="aiProvider" value="gemini"> <b>Gemini 3.8 Flash</b> <span class="muted">— uses your Gemini key</span></label>
+        <label><input type="radio" name="aiProvider" value="off"> <b>Off</b></label>
+      </fieldset>
+      <label class="field">Claude API key <span class="muted small">(optional; stored only on this device, sent only to Anthropic)</span>
+        <input type="password" data-key="claude" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+      </label>
+      <label class="field">Gemini API key <span class="muted small">(optional; stored only on this device, sent only to Google)</span>
+        <input type="password" data-key="gemini" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+      </label>
+      <p class="small muted">Get a key from the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a> or <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. A brief sends only the day's public headlines, and shows what it cost. On Gemini's free tier, Google may use what is sent to improve its products.</p>
+    </section>
+
+    <section class="card" id="feedback" aria-labelledby="h-fb">
+      <h2 id="h-fb">Feedback</h2>
+      <p class="small muted">How is AI Boop working for you? Your feedback shapes what gets built next.</p>
+      <div class="stars" role="radiogroup" aria-label="Rating">
+        <button type="button" role="radio" aria-checked="false" data-rate="1" aria-label="1 – not useful">★</button>
+        <button type="button" role="radio" aria-checked="false" data-rate="2" aria-label="2">★</button>
+        <button type="button" role="radio" aria-checked="false" data-rate="3" aria-label="3">★</button>
+        <button type="button" role="radio" aria-checked="false" data-rate="4" aria-label="4">★</button>
+        <button type="button" role="radio" aria-checked="false" data-rate="5" aria-label="5 – love it">★</button>
+      </div>
+      <textarea id="fbText" rows="3" placeholder="What should AI Boop do better? Which source is missing?"></textarea>
+      <div class="row"><button class="btn primary sm" id="fbSend">Send feedback</button><span id="fbMsg" class="small muted"></span></div>
+      <p class="small muted" id="fbStats"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-priv">
+      <h2 id="h-priv">Privacy &amp; data</h2>
+      <ul class="small">
+        <li>AI Boop <b>never reads the pages you visit</b>. It draws its card on top of them, and checks only the site's name to respect “Hide on this site”.</li>
+        <li>It talks only to the public news sources listed above (and to Claude or Gemini, if you add a key and ask for a summary).</li>
+        <li>No account, no tracking, no analytics. News is kept in your browser for 7 days; stories you save stay until you remove them.</li>
+        <li>“Listen” uses a voice installed on your computer. If there is no English one, Chrome may use an online voice.</li>
+      </ul>
+      <button class="btn danger sm" id="clear">Clear downloaded news &amp; feedback</button>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
