@@ -11,7 +11,7 @@ h1 { font-size: 16px; letter-spacing: -.01em; }
 .tile { padding: 9px 12px; background: var(--fill); border-radius: 12px; }
 .tile .cap { white-space: nowrap; font-size: 11px; }
 .tile .num { font-size: 22px; }
-.actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .actions .primary { grid-column: 1 / -1; }
 .sec { font-size: 13px; font-weight: 600; letter-spacing: 0; margin-bottom: 2px; }
 .latest { list-style: none; margin: 0; padding: 0; }
 .latest li + li { border-top: .5px solid var(--line); }

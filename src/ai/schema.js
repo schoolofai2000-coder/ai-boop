@@ -35,7 +35,7 @@ const show = (v) => { const s = JSON.stringify(v) ?? String(v); return s.length 
 
 /** Checks a value against the part of JSON Schema used above. Returns readable errors; an empty list means valid. */
 export function validate(schema, value, path = 'reply') {
-  if (typeOf(value) !== schema.type) return [`${path} must be ${schema.type === 'string' ? 'a' : 'an'} ${schema.type}, got ${typeOf(value)}`];
+  if (schema.type === 'integer' ? !Number.isInteger(value) : typeOf(value) !== schema.type) return [`${path} must be ${/^[aeiou]/.test(schema.type) ? 'an' : 'a'} ${schema.type}, got ${typeOf(value)}`];
   if (schema.enum && !schema.enum.includes(value)) return [`${path} must be one of ${schema.enum.join(', ')}, got ${show(value)}`];
   if (schema.type === 'array') return value.flatMap((v, i) => validate(schema.items, v, `${path}[${i}]`));
   if (schema.type !== 'object') return [];

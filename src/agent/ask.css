@@ -1,0 +1,51 @@
+body { background: var(--page); }
+.wrap { max-width: 820px; margin: 0 auto; padding: 44px 24px 72px; display: flex; flex-direction: column; gap: 18px; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 34px; letter-spacing: -.025em; }
+h2 { font-size: 19px; }
+.logo { width: 56px; height: 56px; }
+.card p { margin: 6px 0 0; }
+.notice .btn { margin-top: 14px; }
+#model { font: inherit; font-size: 13px; color: var(--fg); background: var(--fill); border: 0; border-radius: 8px; padding: 7px 10px; }
+.intro p { margin: 0; font-size: 15.5px; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.examples button { border: 0; background: var(--fill); color: var(--fg); border-radius: 14px; padding: 8px 14px; font-size: 13.5px; text-align: left; transition: background .2s; }
+.examples button:hover:not(:disabled) { background: var(--fill2); }
+.examples button:disabled { opacity: .5; cursor: default; }
+
+#chat { display: flex; flex-direction: column; gap: 18px; } #chat:empty { display: none; }
+.run { display: flex; flex-direction: column; gap: 12px; }
+.asked { align-self: flex-end; max-width: 80%; background: var(--blue); color: #fff; border-radius: 18px 18px 5px 18px; padding: 10px 16px; font-size: 15.5px; overflow-wrap: anywhere; }
+
+/* The reasoning chain: one block per query, joined by a line */
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps > li { position: relative; padding: 0 0 18px 30px; }
+.steps > li:last-child { padding-bottom: 0; }
+.steps > li::before { content: ""; position: absolute; left: 5px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 20px; bottom: -4px; width: 1px; background: var(--line); }
+.steps .qh { font-weight: 600; font-size: 14.5px; }
+.steps .qh small { font-weight: 400; font-size: 12.5px; color: var(--fg2); margin-left: 6px; }
+.why { margin: 6px 0 0; color: var(--fg2); font-size: 14px; overflow-wrap: anywhere; }
+.call { margin-top: 10px; border: .5px solid var(--line); border-radius: 12px; overflow: hidden; }
+.call .sig { padding: 9px 13px; background: var(--fill); font: 13px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.call .sig b { color: var(--accent); }
+.call summary { padding: 8px 13px; cursor: pointer; font-size: 13.5px; list-style-position: inside; overflow-wrap: anywhere; }
+.call .run-ing { padding: 8px 13px; font-size: 13.5px; color: var(--fg2); }
+.call pre { margin: 0; padding: 4px 13px 12px; font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.call .pill { margin-right: 6px; }
+.answer { border-top: .5px solid var(--line); margin-top: 16px; padding-top: 14px; font-size: 16.5px; line-height: 1.55; font-weight: 500; white-space: pre-line; overflow-wrap: anywhere; }
+.sum { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.fail { border-top: .5px solid var(--line); margin-top: 16px; padding-top: 14px; color: var(--red); }
+
+.askbar { display: flex; gap: 8px; background: var(--bg); border-radius: 999px; padding: 7px 7px 7px 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.askbar:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+#q { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px; outline: none; }
+.logbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn.sm { padding: 5px 12px; font-size: 13px; }
+
+.watches { list-style: none; margin: 10px 0 0; padding: 0; }
+.watches li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: .5px solid var(--line); }
+.watches .w { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.watches .w b { font-weight: 600; } .watches .w small { display: block; color: var(--fg2); font-size: 12.5px; }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--fill2); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }

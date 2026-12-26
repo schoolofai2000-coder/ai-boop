@@ -158,3 +158,35 @@ export async function streamReply(model, { system, prompt, schema, apiKey, signa
   if (!s.end) throw Object.assign(new Error(`The connection to ${m.label} dropped before the answer was complete.`), { code: 'NETWORK' });
   return { text: s.text, end: s.end, usage: s.usage, ms: performance.now() - began, firstMs };
 }
+
+/**
+ * One turn of a Gemini conversation with tools, not streamed. `input` is the whole history as a list of steps.
+ * Returns { steps, status, usage, ms }: `steps` is what the model added (thoughts, tool calls, text).
+ */
+export async function askGemini(model, { system, input, tools, toolChoice = 'auto', apiKey, signal }) {
+  const m = MODELS[model], timeout = AbortSignal.timeout(TIMEOUT_MS), began = performance.now();
+  let data;
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey, 'api-revision': '2026-05-20' },
+      body: JSON.stringify({
+        model: m.id, store: false, system_instruction: system, input, tools,
+        generation_config: { thinking_level: 'low', thinking_summaries: 'auto', tool_choice: toolChoice, max_output_tokens: MAX_OUTPUT },
+      }),
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    });
+    data = await res.json().catch(() => ({}));
+    if (!res.ok) throw apiError(model, res.status, (Array.isArray(data) ? data[0] : data)?.error);
+  } catch (e) {
+    if (e.code && typeof e.code === 'string') throw e;
+    if (signal?.aborted) throw Object.assign(new Error('Stopped'), { code: 'STOPPED' });
+    if (timeout.aborted) throw Object.assign(new Error(`${m.label} took too long to answer.`), { code: 'BUSY' });
+    throw Object.assign(new Error(`The connection to ${m.label} was lost. Check your internet and try again.`), { code: 'NETWORK', cause: e });
+  }
+  const { status, steps = [], usage: u = {}, errors } = data;
+  if (status === 'failed' || status === 'cancelled') throw apiError(model, 0, errors?.[0]);
+  return {
+    steps, status, ms: performance.now() - began,
+    usage: { input: u.total_input_tokens || 0, output: (u.total_output_tokens || 0) + (u.total_thought_tokens || 0) },
+  };
+}

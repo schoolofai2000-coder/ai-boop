@@ -215,6 +215,17 @@ Also fixed: Chrome shrinks text on extension pages to 75%, which made labels sma
 
 Found while testing: the rule "at least 3 top stories" rejected sensible briefs on small days, when a story fits better under "For builders". The minimum now depends on how many launches and news stories there are.
 
+### 7.10 v2.3.0: Ask Boop, an agent (22 Dec 2026)
+
+- **Own page, not inside the card.** Tool calls and results need room to be readable, and the card runs inside web pages, where the API key must never be.
+- **Stateless on purpose.** `store: false` and the full step list on every query: Google keeps nothing for the next turn, and the loop is easy to see and to log. Thoughts are returned exactly as received, because Gemini signs them.
+- **A `reason` in every tool call.** The model may skip a thought summary, but the reasoning chain should never have a gap.
+- **Tool errors are written for the model**: what went wrong, and what to do next. Arguments are checked against the schema before anything runs.
+- **The code does the arithmetic**: how long a problem has lasted, stars per day, how many are left to a threshold.
+- **A status page that can't be reached is not an outage.** Neither the tool nor a watch says so.
+- **Watches run in the existing one-minute alarm** and need no new permission. Service pages every 2 minutes, GitHub every 15, so ten star watches stay under its 60 lookups an hour.
+- **A failed question is dropped from the history**, so a half-finished tool call can't break the next one.
+
 ## 8. Metrics I'd watch (if this shipped to many users)
 - **Freshness:** p50/p95 minutes from publish time to first shown.
 - **Noise:** "not interested" rate per source; share of items that are duplicates.

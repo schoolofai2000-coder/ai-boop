@@ -5,6 +5,7 @@ import { SOURCES, DEFAULT_SETTINGS, LIMITS, CATEGORIES } from '../shared/config.
 import { requestUrl, parseSource, labelLegacy } from './sources.js';
 import { compactItems, handOverOutage, mergeItems, resolveOutages, pruneItems, nextDelayMin } from './store.js';
 import { buildFeed } from './feed.js';
+import { checkWatches, describeWatch, updateWatches } from '../agent/watches.js';
 import { KEYS, isSourceOn, moodOf, unreadItems, updateSettings, visibleItems } from '../shared/view.js';
 
 const POLL_ALARM = 'poll';
@@ -28,7 +29,7 @@ chrome.runtime.onStartup.addListener(async () => {
   poll();
 });
 
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === POLL_ALARM) poll(); });
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === POLL_ALARM) return poll().then(runWatches); });
 
 // Belt and braces: alarms can be lost (e.g. extension disabled and re-enabled). Every time the
 // worker starts, make sure the poll alarm exists.
@@ -214,11 +215,30 @@ async function notify(fresh, resolved, settings, now) {
   if (fresh.length > 3) toSend.push({ title: '⚡ AI Boop', message: `${fresh.length - 3} more big updates — open the card to see them`, url: null });
   for (const { item } of resolvedNotify) toSend.push({ title: '✅ Back to normal', message: item.title.replace(/:.*/, '') + ' has recovered', url: item.url });
 
-  for (const n of toSend) {
-    const id = `boop-${now}-${Math.random().toString(36).slice(2, 7)}`;
-    if (n.url) await chrome.storage.session.set({ [`notif:${id}`]: n.url });
-    chrome.notifications.create(id, { type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon128.png'), title: n.title, message: n.message, contextMessage: 'AI Boop', priority: 1 });
-  }
+  for (const n of toSend) await showNotification(n);
+}
+
+async function showNotification({ title, message, url }) {
+  const id = `boop-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  if (url) await chrome.storage.session.set({ [`notif:${id}`]: url });
+  chrome.notifications.create(id, { type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon128.png'), title, message, contextMessage: 'AI Boop', priority: 1 });
+}
+
+// ---------- watches the agent set up ----------
+let watching = null;
+/** One round at a time. These alerts were asked for one by one, so they don't depend on the notifications setting. */
+function runWatches() {
+  watching ??= doRunWatches().catch((e) => console.error('[AI Boop] watches failed', e)).finally(() => { watching = null; });
+  return watching;
+}
+
+async function doRunWatches() {
+  const { watches = [], items = [], settings, 'feedback.hidden': hiddenIds } = await chrome.storage.local.get(['watches', 'items', 'settings', 'feedback.hidden']);
+  if (!watches.some((w) => !w.done) || navigator.onLine === false) return;
+  const { changes, alerts } = await checkWatches(watches, visibleItems(items, mergeSettings(settings), hiddenIds), { now: Date.now(), fetch: (...a) => fetch(...a) });
+  // Saved by id onto the current list: one may have been added or removed during the check.
+  if (changes.size) await updateWatches((list) => list.map((w) => (changes.has(w.id) ? { ...w, ...changes.get(w.id) } : w)));
+  for (const a of alerts) await showNotification(a);
 }
 
 chrome.notifications.onClicked.addListener(async (id) => {
@@ -277,6 +297,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         await forcePoll({ manual: true });
         return { ok: true };
       case 'openBrief': await chrome.tabs.create({ url: chrome.runtime.getURL('src/brief/brief.html') }); return { ok: true };
+      case 'openAsk': await chrome.tabs.create({ url: chrome.runtime.getURL('src/agent/ask.html') }); return { ok: true };
+      case 'testWatch': {
+        const w = ((await chrome.storage.local.get('watches')).watches || []).find((x) => x.id === msg.id);
+        if (w) await showNotification({ title: 'Test alert from AI Boop', message: `${describeWatch(w)}, you will see an alert like this.` });
+        return { ok: !!w };
+      }
       case 'openOptions':
         if (msg.section) await chrome.tabs.create({ url: chrome.runtime.getURL(`src/options/options.html#${encodeURIComponent(msg.section)}`) });
         else await chrome.runtime.openOptionsPage();

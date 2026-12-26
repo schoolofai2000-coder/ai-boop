@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AI Boop – Live AI News Widget",
   "short_name": "AI Boop",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Meet Boop: a tiny companion that shows what's happening in AI, made for you. Catch up on the day in 30 seconds.",
   "minimum_chrome_version": "120",
   "permissions": [

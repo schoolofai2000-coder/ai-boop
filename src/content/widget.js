@@ -43,7 +43,7 @@
   const UI = {
     save: 'M6.5 4h11v16.5L12 16.5l-5.5 4z', listen: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z M15.5 9a4.2 4.2 0 0 1 0 6 M18 6.5a7.8 7.8 0 0 1 0 11',
     stop: 'M7 7h10v10H7z', open: 'M8 16L17 7 M9.5 7H17v7.5', prev: 'M14.5 6l-6 6 6 6', next: 'M9.5 6l6 6-6 6', close: 'M6.5 6.5l11 11 M17.5 6.5l-11 11', tune: 'M4 8h9 M17 8h3 M4 16h3 M11 16h9 M15 5.8v4.4 M9 13.8v4.4',
-    refresh: 'M19 12a7 7 0 1 1-2.05-4.95L19 9.1 M19 4.6v4.5h-4.5', more: 'M6 12h.01 M12 12h.01 M18 12h.01', min: 'M6.5 12h11', spark: 'M12 4l1.9 6.1 6.1 1.9-6.1 1.9L12 20l-1.9-6.1L4 12l6.1-1.9z',
+    refresh: 'M19 12a7 7 0 1 1-2.05-4.95L19 9.1 M19 4.6v4.5h-4.5', more: 'M6 12h.01 M12 12h.01 M18 12h.01', min: 'M6.5 12h11', chat: 'M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7L7.5 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z', spark: 'M12 4l1.9 6.1 6.1 1.9-6.1 1.9L12 20l-1.9-6.1L4 12l6.1-1.9z',
   };
   const I = (k, fill) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${k === 'more' ? 2.6 : 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${UI[k]}"/></svg>`;
   // What you can follow (same as COMPANIES and TOPICS in src/shared/config.js).
@@ -318,6 +318,7 @@
       <div class="list">${body}</div>
       <footer class="foot">
         <button class="cta wide ${more ? '' : 'ghost'}" data-act="catchup" ${all.length ? '' : 'disabled'}>${more ? `Catch me up <small>${more} ${more === 1 ? 'story' : 'stories'}, ${more * 6} seconds</small>` : 'You’re all caught up <small>play again</small>'}</button>
+        <button class="ib brief" data-act="ask" aria-label="Ask Boop a question" title="Ask Boop">${I('chat')}</button>
         <button class="ib brief" data-act="brief" aria-label="Summarize today" title="Summarize today">${I('spark', true)}</button>
       </footer>`}
     </section>`;
@@ -477,6 +478,7 @@
       return;
     }
     if (act === 'menu') { S.menuOpen = !S.menuOpen; render(); return; }
+    if (act === 'ask') { send({ type: 'openAsk' }); return; }
     if (act === 'brief') { send({ type: 'openBrief' }); return; }
     if (act === 'options') { S.menuOpen = false; render(); send({ type: 'openOptions' }); return; }
     if (act === 'feedback') { S.menuOpen = false; render(); send({ type: 'openOptions', section: 'feedback' }); return; }
@@ -886,7 +888,7 @@
 
     .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 14px; border-top: .5px solid var(--line); flex: none; }
     .cta { white-space: nowrap; border: 0; border-radius: 999px; height: 40px; padding: 0 20px; font-weight: 600; font-size: 14px; letter-spacing: -.01em; color: #fff; background: var(--blue); transition: background .2s, transform .25s var(--ease); }
-    .cta.wide { flex: 1; } .cta small { font-size: 12px; font-weight: 400; letter-spacing: 0; margin-left: 5px; }
+    .cta.wide { flex: 1; min-width: 0; padding: 0 12px; } .cta small { font-size: 12px; font-weight: 400; letter-spacing: 0; margin-left: 5px; }
     .cta:not(:disabled):hover { background: #0077ed; } .cta:not(:disabled):active { transform: scale(.98); }
     .cta.ghost { background: var(--fill); color: var(--fg); } .cta.ghost:not(:disabled):hover { background: var(--fill2); }
     .cta:disabled { opacity: .45; cursor: default; }

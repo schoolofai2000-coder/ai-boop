@@ -87,7 +87,7 @@ All models ran at their "low" thinking setting with the same prompt and schema. 
 `;
 }
 
-async function askKey(name, label) {
+export async function askKey(name, label) {
   if (process.env[name]) return process.env[name].trim();
   if (!process.stdin.isTTY) return '';
   process.stdout.write(`${label} API key (hidden, Enter to skip): `);

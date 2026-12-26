@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Boop · Ask Boop</title>
+  <link rel="stylesheet" href="../shared/page.css">
+  <link rel="stylesheet" href="ask.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brandrow">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <div class="small muted">AI Boop · Agent</div>
+          <h1>Ask Boop</h1>
+        </div>
+      </div>
+      <select id="model" aria-label="Which Gemini model answers">
+        <option value="gemini-lite">Gemini 3.5 Flash-Lite</option>
+        <option value="gemini">Gemini 3.8 Flash</option>
+      </select>
+    </header>
+
+    <section class="card notice" id="nokey" hidden>
+      <h2>Add your Gemini key first</h2>
+      <p class="muted">Ask Boop thinks with Google Gemini. A free key from Google AI Studio is enough, and it stays on this computer.</p>
+      <button class="btn primary" id="addkey">Open Settings</button>
+    </section>
+
+    <section class="card intro" id="intro">
+      <p>Ask about AI news, service problems or GitHub projects. Boop works it out with its tools and shows you every step.</p>
+      <div class="examples" id="examples" aria-label="Example questions"></div>
+    </section>
+
+    <div id="chat" aria-label="Conversation"></div>
+
+    <form id="form" class="askbar">
+      <input id="q" type="text" maxlength="500" autocomplete="off" placeholder="Ask Boop…" aria-label="Your question">
+      <button class="btn primary" id="send">Ask</button>
+      <button class="btn" id="stop" type="button" hidden>Stop</button>
+    </form>
+    <div class="logbar" id="logbar" hidden>
+      <button class="btn sm" id="copylog" type="button">Copy log</button>
+      <button class="btn sm" id="savelog" type="button">Export log</button>
+      <button class="btn sm" id="fresh" type="button">Start over</button>
+      <span class="small muted" id="logstatus" role="status"></span>
+    </div>
+
+    <section class="card" aria-labelledby="w-h">
+      <h2 id="w-h">Watches</h2>
+      <p class="small muted">Checked in the background while Chrome is open. You get a Chrome notification when one happens.</p>
+      <ul id="watches" class="watches"></ul>
+    </section>
+  </main>
+  <script type="module" src="ask.js"></script>
+</body>
+</html>

@@ -68,6 +68,7 @@ $('catchup').addEventListener('click', async () => {
   if (!r?.ok) await chrome.runtime.sendMessage({ type: 'openBrief' });
   window.close();
 });
+$('ask').addEventListener('click', () => chrome.runtime.sendMessage({ type: 'openAsk' }).then(() => window.close()));
 $('brief').addEventListener('click', () => chrome.runtime.sendMessage({ type: 'openBrief' }).then(() => window.close()));
 $('options').addEventListener('click', () => chrome.runtime.openOptionsPage().then(() => window.close()));
 $('feedback').addEventListener('click', (e) => { e.preventDefault(); chrome.tabs.create({ url: chrome.runtime.getURL('src/options/options.html#feedback') }); window.close(); });

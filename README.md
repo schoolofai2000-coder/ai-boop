@@ -24,6 +24,7 @@ Its mascot, **Boop**, shows the mood at a glance, and **Catch me up** tells you 
 | **Verified only** | **✓ OFFICIAL** marks posts from the company or project itself. Google News outlets outside a trusted-newsroom list can only *corroborate* a story, never start one. Rumors, leaks, "sources say" and question headlines are hidden (Settings → *Show unconfirmed reports*). |
 | **Outage alerts** | Boop gets a red mark, and the outage leads the list with a Live tag, while ChatGPT or Claude is having problems; "Resolved ✓" when it's over. |
 | **Daily Brief** | Everything from the last 24 hours, today or yesterday, grouped by category, with a written summary. |
+| **Ask Boop, an agent** | Ask a question. Boop picks its tools, shows every step and answers from live data. It can also keep watching something and notify you. |
 | **AI summary, your choice of model** | **Claude Haiku 5.5** or **Gemini 3.8 Flash** with your own API key: the brief appears while it is being written, and every reply is checked. Or Chrome's built-in on-device AI (free, private). Without any of them, a quick ranked summary always works. |
 | **Learns from you** | `✕` on any item = "not interested" (with Undo). Hide 3 from the same source and AI Boop offers to mute it. |
 | **Notifications** | Off until you turn them on. Only for big moments: official launches and outages. Never for the backlog on first install. |
@@ -57,6 +58,41 @@ Its mascot, **Boop**, shows the mood at a glance, and **Catch me up** tells you 
 - **Each source has its own schedule.** Status pages every 2 min, breaking news and Hacker News every 3, everything else every 5. Requests use HTTP caching, so unchanged feeds answer `304 Not Modified` with no body.
 - **Failures stay local.** A broken source backs off exponentially (up to 6 h) and is shown in Settings → Sources. The others keep working.
 - **Adding a source = one line** in `src/shared/config.js`.
+
+## Ask Boop: the agent
+
+Ask a question and Boop works it out step by step with tools, because a language model alone doesn't know today's news, can't see whether a service is down, and would guess a star count. Open it with the speech-bubble button on the card, or **Ask Boop** in the toolbar popup. It needs a Gemini key (the free one is enough).
+
+```
+ Query 1: your question ─► Gemini ─► tool call ─► tool result ─┐
+ Query 2: everything so far ◄──────────────────────────────────┘
+          └► Gemini ─► tool call ─► tool result ─► Query 3: everything so far ─► … ─► answer
+```
+
+- **A real loop** ([agent.js](src/agent/agent.js)). Gemini keeps no memory between calls (`store: false`), so every query sends the whole history: question, thoughts, tool calls and results. At most 6 queries per question; on the last one it must answer.
+- **The reasoning is on screen**: each query, why a tool was chosen, the exact call and the full result. **Export log** saves it all.
+
+| Tool ([tools.js](src/agent/tools.js)) | What it does | Example of its error message |
+|---|---|---|
+| `search_ai_news` | Searches the last 7 days of news from 30 sources | "days must be from 1 to 7, got 30. AI Boop only keeps 7 days of news, so use 7." |
+| `check_service_status` | Reads the live status page of ChatGPT, Claude, Perplexity or GitHub, and works out how long a problem has lasted | "Could not reach status.claude.com. This does not mean Claude is down. Try once more…" |
+| `get_github_repo_stats` | Live stars, forks, age and stars per day of a repository | "GitHub has no public repository called … Check the spelling, or find the right owner/name with search_ai_news…" |
+| `create_watch` | Keeps watching for a service problem, a news story or a star count, and sends a Chrome notification | "github_stars needs a threshold: the number of stars to wait for…" |
+
+Errors go back to the model as tool results, so it can correct itself.
+
+### Which tools the agent used
+
+<!-- agent:start -->
+Run on 2026-12-26 with Gemini 3.5 Flash-Lite.
+
+| Example question | Tools the agent used, in order | LLM queries | Log |
+|---|---|---|---|
+| Is ChatGPT, Claude, Perplexity or GitHub down right now? If so, since when? | `check_service_status` + `check_service_status` + `check_service_status` + `check_service_status` | 2 | [log](logs/1-service-status.md) |
+| Which new open-source AI repo is trending this week, and how many stars does it have right now? | `search_ai_news` → `get_github_repo_stats` | 3 | [log](logs/2-trending-repo.md) |
+| Tell me as soon as ChatGPT has a problem. | `create_watch` | 2 | [log](logs/3-watch.md) |
+| How many GitHub stars does openai/gpt-9-turbo-max have? | `get_github_repo_stats` | 2 | [log](logs/4-tool-error.md) |
+<!-- agent:end -->
 
 ## The AI brief: streamed, checked, retried once
 
@@ -117,10 +153,18 @@ ai-boop/
 │   ├── schema.js               the brief's JSON schema, the validator and the fact checks
 │   ├── partial-json.js         reads JSON that is still arriving
 │   └── write-brief.js          prompt → stream → check → one retry
+├── src/agent/
+│   ├── agent.js                the loop: ask → run tools → send everything back → answer
+│   ├── tools.js                the four tools: names, schemas, error messages
+│   ├── live-data.js            news search, status pages and GitHub, used by tools and watches
+│   ├── watches.js              what the agent keeps an eye on in the background
+│   ├── log.js                  the readable LLM log
+│   └── ask.html, ask.js        the Ask Boop page with the visible reasoning chain
 ├── src/content/widget.js       the floating card (closed Shadow DOM)
 ├── src/popup/                  toolbar popup
 ├── src/brief/                  Daily Brief + summarize.js (picks the engine: on-device, Claude, Gemini or the quick summary)
 ├── src/options/                Settings: sources & health, hidden sites, AI, feedback, privacy
+├── logs/                       LLM logs of the agent's example questions (npm run agent)
 ├── bench/                      baseline task set, scoring rules and the two-model benchmark
 ├── tests/                      unit tests, live smoke test, end-to-end service-worker simulation
 └── DESIGN.md                   the design doc: goals, decisions, trade-offs
@@ -129,9 +173,10 @@ ai-boop/
 ## Tests
 
 ```bash
-npm test             # 99 tests: parsers, de-dup, outages, ranking, backoff, AI streaming, schema, retry
+npm test             # 127 tests: parsers, de-dup, outages, ranking, backoff, AI streaming, schema, retry, agent loop, tools, watches
 npm run smoke        # fetches all 30 live sources through the real parsers
-npm run e2e          # 76 UI checks in a real headless Chrome (card, popup, brief, settings); no outside network
+npm run e2e          # 98 UI checks in real headless Chromes (card, popup, brief, settings, Ask Boop); no outside network
+npm run agent        # asks the agent the example questions and saves the logs (your Gemini key, real requests)
 npm run bench        # compares two models on the baseline tasks (your keys, real requests)
 npm run package      # builds ../store/ai-boop-store-v<version>.zip: only what runs, manifest at the top level
 npm run shots        # remakes the store images from the real extension with live news
@@ -148,7 +193,7 @@ node tests/sw-sim.mjs  # runs the real service worker end to end against a mocke
 ## Privacy
 
 AI Boop **never reads the pages you visit**. It only draws its card on top of them. It contacts
-only the public sources listed above, plus Anthropic or Google if you add a Claude or Gemini key and ask for a summary. There is
+only the public sources listed above, plus Anthropic or Google if you add a Claude or Gemini key and ask for a summary or ask Boop a question. Your question and the tool results then go to Google. There is
 no account, no analytics and no tracking. News stays in `chrome.storage.local` on your
 computer for 7 days, and saved stories until you remove them. Listen uses a voice installed on your computer when there is one. Chrome's install warning ("read and change data on all websites") is there
 because the card has to be *drawn* on every site.
